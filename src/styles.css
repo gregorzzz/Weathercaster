@@ -1,0 +1,543 @@
+:root {
+  --sky: #e9eff2;
+  --cloud: #ffffff;
+  --navy: #22335c;
+  --slate: #4c6a8c;
+  --denim: #8db0c7;
+  --mustard: #dba530;
+  --madder: #b8433a;
+  --muted: #4d5b75;
+  --line: #c3d0d8;
+
+  color: var(--navy);
+  background: var(--sky);
+  font: 1.0625rem/1.5 'Familjen Grotesk Variable', 'Trebuchet MS', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1.25rem clamp(1rem, 4vw, 2.5rem) 2rem;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.name {
+  font-weight: 700;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3rem;
+  padding: clamp(2rem, 7vw, 4.5rem) 0;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  max-width: 16ch;
+  font-size: clamp(2.5rem, 8vw, 4.75rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: 1.375rem;
+  line-height: 1.25;
+}
+
+.lead {
+  max-width: 52ch;
+  margin-top: 1.25rem;
+  font-size: 1.1875rem;
+}
+
+a {
+  color: inherit;
+}
+
+footer {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--mustard);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--navy);
+}
+
+button,
+input {
+  min-height: 2.75rem;
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.primary {
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: 4px;
+  background: var(--navy);
+  color: var(--cloud);
+  font-weight: 600;
+}
+
+.quiet {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+[role="alert"] > .primary,
+.lead + .primary {
+  margin: 1rem 1.25rem 0 0;
+}
+
+/* Place picker */
+
+.picker {
+  max-width: 34rem;
+}
+
+.picker-row {
+  display: flex;
+  gap: 0.75rem 1.25rem;
+}
+
+.picker input {
+  flex: 1;
+  min-width: 0;
+}
+
+.picker-message:not(:empty) {
+  margin: 0.75rem 0;
+}
+
+.picker-results {
+  margin: 0.75rem 0;
+  padding: 0;
+  list-style: none;
+  background: var(--cloud);
+}
+
+.picker-results li + li {
+  border-top: 1px solid var(--line);
+}
+
+.picker-results button {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.picker-results button:hover {
+  background: var(--sky);
+}
+
+/* Clothes rail */
+
+.rail {
+  margin-top: 1.5rem;
+  padding-bottom: 0.75rem;
+  overflow-x: auto;
+}
+
+.rail ol {
+  display: flex;
+  min-width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rail li {
+  display: flex;
+  flex: 1 0 3.75rem;
+  flex-direction: column;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.rail time {
+  align-self: stretch;
+  padding-bottom: 0.5rem;
+  border-bottom: 5px solid var(--navy);
+  text-align: center;
+  font-size: 0.9375rem;
+}
+
+.cloth {
+  position: relative;
+  width: 2.75rem;
+  height: calc(2rem + 10rem * var(--chill));
+  margin: 0.875rem 0 0.5rem;
+  border-radius: 10px 10px 2px 2px;
+  background: var(--dye);
+}
+
+/* The hook that hangs each strip from the rail. */
+.cloth::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: 0.875rem;
+  background: var(--navy);
+}
+
+.rail strong {
+  font-size: 1.1875rem;
+}
+
+.rain {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* Week */
+
+.week {
+  width: 100%;
+  margin-top: 0.75rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.week tr + tr {
+  border-top: 1px solid var(--line);
+}
+
+.week th,
+.week td {
+  padding: 0.75rem 0.75rem 0.75rem 0;
+  text-align: left;
+}
+
+.week .week-temps {
+  padding-right: 0;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.week-rain {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Navigation */
+
+nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+nav a {
+  padding: 0.625rem 0;
+  text-decoration: none;
+}
+
+nav a[aria-current] {
+  font-weight: 700;
+  box-shadow: inset 0 -3px var(--navy);
+}
+
+/* Forms */
+
+label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-weight: 600;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 0 0.75rem;
+  border: 2px solid var(--navy);
+  border-radius: 4px;
+  background: var(--cloud);
+}
+
+select {
+  min-height: 2.75rem;
+  font: inherit;
+  color: inherit;
+}
+
+input[type='range'],
+input[type='file'] {
+  padding: 0;
+  border: 0;
+  background: none;
+  accent-color: var(--navy);
+}
+
+input[type='checkbox'] {
+  width: 1.375rem;
+  min-height: 1.375rem;
+  margin: 0;
+  accent-color: var(--navy);
+}
+
+.narrow {
+  max-width: 30rem;
+}
+
+.narrow h1 {
+  font-size: clamp(2.25rem, 7vw, 3.25rem);
+}
+
+.stack {
+  display: grid;
+  gap: 1.25rem;
+  margin: 2rem 0 1rem;
+}
+
+.stack > [role='status']:empty {
+  display: none;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  margin: 0;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+}
+
+.quiet.danger {
+  color: var(--madder);
+}
+
+.primary.danger {
+  background: var(--madder);
+}
+
+.confirm {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--cloud);
+  border-left: 5px solid var(--madder);
+}
+
+.preview {
+  display: block;
+  max-width: 100%;
+  max-height: 18rem;
+  margin-bottom: 0.5rem;
+  border-radius: 4px;
+}
+
+/* Wardrobe */
+
+.title-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1.25rem;
+}
+
+.hangers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each item draws its own stretch of rail, so every wrapped row gets one. */
+.hangers li {
+  padding: 0 0.625rem;
+  border-top: 5px solid var(--navy);
+}
+
+.hangers button,
+.hanger {
+  display: block;
+  width: 100%;
+  padding: 0 0 1.75rem;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.hangers button::before,
+.hanger::before {
+  content: '';
+  display: block;
+  width: 2px;
+  height: 0.875rem;
+  margin: 0 auto;
+  background: var(--navy);
+}
+
+.hangers strong,
+.hangers .hint {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.garment {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 0.5rem;
+  object-fit: cover;
+  border-radius: 10px 10px 2px 2px;
+}
+
+.account {
+  color: var(--muted);
+}
+
+/* What to wear */
+
+.spaced {
+  margin-top: 1rem;
+}
+
+.outing {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.4fr;
+  gap: 0.75rem;
+  max-width: 32rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.outfit {
+  margin-top: 2rem;
+}
+
+.outfit h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.1875rem;
+}
+
+.outfit p {
+  max-width: 60ch;
+}
+
+.warning {
+  padding-left: 0.75rem;
+  border-left: 5px solid var(--mustard);
+}
+
+.outfit .hangers {
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+}
+
+@media (max-width: 34rem) {
+  .outing {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .outing > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Feedback */
+
+.feedback {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 0.375rem;
+  padding: 0;
+  font-weight: 600;
+}
+
+.choice {
+  padding: 0 1rem;
+  border: 2px solid var(--navy);
+  border-radius: 4px;
+  background: none;
+}
+
+.choice[aria-pressed='true'] {
+  background: var(--navy);
+  color: var(--cloud);
+}
+
+.earlier {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
